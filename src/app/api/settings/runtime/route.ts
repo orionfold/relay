@@ -16,9 +16,9 @@ export async function POST(req: NextRequest) {
 
   if (body.sdkTimeoutSeconds !== undefined) {
     const seconds = parseInt(body.sdkTimeoutSeconds, 10);
-    if (isNaN(seconds) || seconds < 10 || seconds > 300) {
+    if (isNaN(seconds) || seconds < 10 || seconds > 1800) {
       return NextResponse.json(
-        { error: "sdkTimeoutSeconds must be between 10 and 300" },
+        { error: "sdkTimeoutSeconds must be between 10 and 1800" },
         { status: 400 }
       );
     }

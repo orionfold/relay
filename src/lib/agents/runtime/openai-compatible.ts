@@ -240,7 +240,7 @@ async function createOperationSignal(callerSignal?: AbortSignal): Promise<{
   const raw = await getSetting(SETTINGS_KEYS.SDK_TIMEOUT_SECONDS);
   const parsed = raw ? Number.parseInt(raw, 10) : 60;
   const timeoutSeconds =
-    Number.isFinite(parsed) && parsed >= 10 && parsed <= 300 ? parsed : 60;
+    Number.isFinite(parsed) && parsed >= 10 && parsed <= 1800 ? parsed : 60;
   const timeoutController = new AbortController();
   const timer = setTimeout(
     () => timeoutController.abort(),
