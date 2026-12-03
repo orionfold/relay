@@ -91,20 +91,20 @@ export function RuntimeTimeoutSection() {
                       wait longer.
                     </TooltipContent>
                   </Tooltip>
-                  <span className="text-muted-foreground">300s</span>
+                  <span className="text-muted-foreground">1800s</span>
                 </div>
                 <div className="relative">
                   <div
                     className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-primary/10"
                     style={{
-                      left: `${((30 - 10) / (300 - 10)) * 100}%`,
-                      width: `${((120 - 30) / (300 - 10)) * 100}%`,
+                      left: `${((30 - 10) / (1800 - 10)) * 100}%`,
+                      width: `${((120 - 30) / (1800 - 10)) * 100}%`,
                     }}
                   />
                   <Slider
                     value={[timeout]}
                     min={10}
-                    max={300}
+                    max={1800}
                     step={5}
                     disabled={saving}
                     onValueChange={(value) => setTimeout_(value[0])}
